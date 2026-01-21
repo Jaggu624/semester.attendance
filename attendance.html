@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Semester Attendance System</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(120deg,#e3f2fd,#fce4ec);
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #0d47a1;
+}
+
+.date-box {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+input[type="date"] {
+    padding: 8px;
+    font-size: 16px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 40px;
+    background: #fff;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+th {
+    background: #1976d2;
+    color: #fff;
+}
+
+.group {
+    background: #0d47a1;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.present {
+    background: #c8e6c9;
+}
+
+.absent {
+    background: #ffcdd2;
+}
+
+button {
+    padding: 5px 12px;
+    margin: 2px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.present-btn {
+    background: #2e7d32;
+    color: white;
+}
+
+.absent-btn {
+    background: #c62828;
+    color: white;
+}
+
+.footer {
+    text-align: center;
+    font-weight: bold;
+    color: #333;
+}
+</style>
+</head>
+
+<body>
+
+<h1>📘 Semester Attendance Management System</h1>
+
+<div class="date-box">
+    <label><strong>Select Date:</strong></label>
+    <input type="date" id="date">
+</div>
+
+<table id="attendanceTable">
+<tr>
+    <th>Roll No</th>
+    <th>Student Name</th>
+    <th>Present</th>
+    <th>Absent</th>
+    <th>Total Classes</th>
+    <th>Present %</th>
+    <th>Absent %</th>
+    <th>Mark</th>
+</tr>
+</table>
+
+<div class="footer">
+    B.Sc Attendance Project | HTML • CSS • JavaScript
+</div>
+
+<script>
+const students = [
+    {group:"BSC (MECs)", roll:"1251-23-474-001", name:"Kayomarz"},
+    {group:"BSC (MECs)", roll:"1251-23-474-002", name:"Jagadeesh"},
+    {group:"BSC (MECs)", roll:"1251-23-474-004", name:"Kiran Teja"},
+    {group:"BSC (MECs)", roll:"1251-23-474-006", name:"Pranava"},
+    {group:"BSC (MECs)", roll:"1251-23-474-007", name:"Vamshi Krishna"},
+    {group:"BSC (MECs)", roll:"1251-23-474-008", name:"Rohith Kumar"},
+
+    {group:"BSC (MPCs)", roll:"1251-23-468-001", name:"Ashok"},
+    {group:"BSC (MPCs)", roll:"1251-23-468-002", name:"Duggaraj Rohith"},
+    {group:"BSC (MPCs)", roll:"1251-23-468-003", name:"Tharun"},
+    {group:"BSC (MPCs)", roll:"1251-23-468-004", name:"Nazeer"},
+    {group:"BSC (MPCs)", roll:"1251-23-468-006", name:"Jashwanth"},
+    {group:"BSC (MPCs)", roll:"1251-23-468-007", name:"Druwasen"},
+    {group:"BSC (MPCs)", roll:"1251-23-468-008", name:"Sri Hari"},
+    {group:"BSC (MPCs)", roll:"1251-23-468-009", name:"Sri Hari Goud"},
+    {group:"BSC (MPCs)", roll:"1251-23-468-010", name:"Vinith"},
+
+    {group:"BSC (MSCs)", roll:"1251-23-467-001", name:"Sharon"},
+    {group:"BSC (MSCs)", roll:"1251-23-467-002", name:"Rishindra"},
+    {group:"BSC (MSCs)", roll:"1251-23-468-003", name:"Anjani"},
+    {group:"BSC (MSCs)", roll:"1251-23-468-004", name:"Revanth"}
+];
+
+const table = document.getElementById("attendanceTable");
+let currentGroup = "";
+
+students.forEach((s, index) => {
+    if (s.group !== currentGroup) {
+        const row = table.insertRow();
+        row.innerHTML = `<td colspan="8" class="group">${s.group}</td>`;
+        currentGroup = s.group;
+    }
+
+    const row = table.insertRow();
+    row.innerHTML = `
+        <td>${s.roll}</td>
+        <td>${s.name}</td>
+        <td id="p${index}">0</td>
+        <td id="a${index}">0</td>
+        <td id="t${index}">0</td>
+        <td id="pp${index}">0%</td>
+        <td id="ap${index}">0%</td>
+        <td>
+            <button class="present-btn" onclick="mark(${index},1)">Present</button>
+            <button class="absent-btn" onclick="mark(${index},0)">Absent</button>
+        </td>
+    `;
+});
+
+function mark(i, status) {
+    let p = document.getElementById("p"+i);
+    let a = document.getElementById("a"+i);
+    let t = document.getElementById("t"+i);
+
+    if (status === 1) p.innerText++;
+    else a.innerText++;
+
+    t.innerText = Number(p.innerText) + Number(a.innerText);
+
+    document.getElementById("pp"+i).innerText =
+        ((p.innerText / t.innerText) * 100).toFixed(1) + "%";
+    document.getElementById("ap"+i).innerText =
+        ((a.innerText / t.innerText) * 100).toFixed(1) + "%";
+}
+</script>
+
+</body>
+</html>
